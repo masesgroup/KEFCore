@@ -20,16 +20,13 @@
 
 #nullable enable
 
-using MASES.KNet.Serialization.Avro;
-
 namespace MASES.EntityFrameworkCore.KNet.Serialization.Avro.Compiler;
 
 public static class AvroSerializationHelper
 {
     public static void BuildDefaultSchema(string outputFolder)
     {
-        AvroSerDes.CompilerSupport.BuildSchemaClassesFromFiles(outputFolder, "AvroValueContainer.avsc");
-        AvroSerDes.CompilerSupport.BuildSchemaClassesFromFiles(outputFolder, "AvroKeyContainer.avsc");
+        AvroSchemaBuilder.BuildSchemaClassesFromFiles(outputFolder, "AvroValueContainer.avsc");
+        AvroSchemaBuilder.BuildSchemaClassesFromFiles(outputFolder, "AvroKeyContainer.avsc");
     }
 }
-
